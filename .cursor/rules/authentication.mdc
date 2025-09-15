@@ -1,0 +1,42 @@
+---
+description: Authentication implementation patterns and best practices
+---
+
+# Authentication Patterns
+
+## Current Implementation
+This app uses email and password authentication as the primary method.
+
+## Key Files
+- **Auth Service**: [lib/services/auth_service.dart](mdc:lib/services/auth_service.dart)
+- **Auth Screens**: [lib/presentation/auth/](mdc:lib/presentation/auth/)
+- **User Provider**: [lib/providers/user_provider.dart](mdc:lib/providers/user_provider.dart)
+
+## Authentication Flow
+1. **Login Screen**: User enters email/password
+2. **Validation**: Client-side validation before API call
+3. **API Call**: Authenticate with backend service
+4. **Token Storage**: Store authentication tokens securely
+5. **User State**: Update user provider with authenticated user data
+6. **Navigation**: Redirect to dashboard or appropriate screen
+
+## Security Best Practices
+- Never store passwords in plain text
+- Use secure token storage (platform-specific keychain/keystore)
+- Implement token refresh mechanisms
+- Validate tokens on app startup
+- Handle token expiration gracefully
+- Log out users on security violations
+
+## Error Handling
+- Invalid credentials: Show clear error message
+- Network errors: Retry mechanism with user feedback
+- Token expiration: Automatic refresh or re-authentication
+- Account lockouts: Informative messaging
+
+## User Experience
+- Remember login state between app sessions
+- Provide "Forgot Password" functionality
+- Show loading states during authentication
+- Clear error messages and recovery options
+- Smooth transitions between auth and main app flow

@@ -1,0 +1,45 @@
+---
+alwaysApply: true
+description: Core project structure and organization patterns
+---
+
+# Project Structure Guide
+
+## Main Entry Point
+The application starts at [lib/main.dart](mdc:lib/main.dart), which initializes the app with routing and providers.
+
+## Architecture Overview
+
+### Core Layer
+- [lib/core/app_export.dart](mdc:lib/core/app_export.dart) - Contains common exports and utilities
+
+### Data Layer
+Located in [lib/data/](mdc:lib/data/):
+- **Models**: [lib/data/models/](mdc:lib/data/models/) - Data models and entities
+- **Repositories**: [lib/data/repositories/](mdc:lib/data/repositories/) - Data access abstraction
+- **Services**: [lib/data/services/](mdc:lib/data/services/) - External service integrations
+- **Database**: [lib/data/database/](mdc:lib/data/database/) - Local database operations
+
+### Presentation Layer
+Located in [lib/presentation/](mdc:lib/presentation/):
+- **Screens**: Feature-specific screen directories (auth, dashboard, expenses, etc.)
+- **Widgets**: Reusable UI components in [lib/presentation/widgets/](mdc:lib/presentation/widgets/)
+
+### State Management
+Located in [lib/providers/](mdc:lib/providers/):
+- Provider classes for managing application state
+- Each feature typically has its own provider
+
+### Services
+Located in [lib/services/](mdc:lib/services/):
+- Business logic services
+- External API integrations
+
+### Routing
+- [lib/routes/app_routes.dart](mdc:lib/routes/app_routes.dart) - Route definitions and navigation
+
+## File Organization Conventions
+- Use snake_case for file names (e.g., `user_profile.dart`)
+- Group related files in feature directories
+- Keep models, repositories, and services separate from presentation logic
+- Place shared widgets in the appropriate widget directories

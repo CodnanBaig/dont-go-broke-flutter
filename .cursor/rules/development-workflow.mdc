@@ -1,0 +1,76 @@
+---
+alwaysApply: true
+description: Development workflow, tooling, and environment setup
+---
+
+# Development Workflow
+
+## Package Management
+- **Use pnpm instead of npm** for all package management operations
+- Avoid mixing package managers to prevent dependency conflicts
+- Keep [pubspec.yaml](mdc:pubspec.yaml) and [pubspec.lock](mdc:pubspec.lock) in sync
+
+## Environment Configuration
+- [env.json](mdc:env.json) contains environment-specific configuration
+- Never commit sensitive data to version control
+- Use environment variables for API keys and secrets
+
+## Code Quality
+- Follow Dart analysis rules in [analysis_options.yaml](mdc:analysis_options.yaml)
+- Use consistent formatting with `flutter format`
+- Write meaningful commit messages
+- Review code before committing
+
+## Git Workflow
+- Create feature branches for new work
+- Use descriptive branch names (e.g., `feature/add-expense-categories`)
+- Keep commits atomic and focused
+- Write clear commit messages explaining the "why" and "what"
+
+## Development Commands
+```bash
+# Format code
+flutter format lib/
+
+# Analyze code
+flutter analyze
+
+# Run tests
+flutter test
+
+# Build for specific platform
+flutter build ios
+flutter build android
+flutter build web
+
+# Clean and rebuild
+flutter clean && flutter pub get
+```
+
+## IDE Setup
+- Use Flutter extension for VS Code/Cursor
+- Enable Dart analysis on save
+- Configure code formatting on save
+- Set up Flutter SDK path correctly
+
+## Debugging
+- Use Flutter DevTools for performance monitoring
+- Enable logging for debugging network requests
+- Test on multiple devices/emulators
+- Use breakpoints for complex logic debugging
+
+## Performance Monitoring
+- Monitor app size and bundle size
+- Track memory usage in complex screens
+- Optimize image assets
+- Use Flutter performance overlays during development
+
+## Deployment Checklist
+- [ ] All tests pass
+- [ ] Code is formatted and analyzed
+- [ ] No TODO comments left in production code
+- [ ] Environment variables are properly configured
+- [ ] Assets are optimized
+- [ ] Version number updated in pubspec.yaml
+- [ ] Changelog updated
+- [ ] Test on physical devices before release

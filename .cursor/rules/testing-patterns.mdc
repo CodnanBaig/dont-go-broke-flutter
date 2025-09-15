@@ -1,0 +1,84 @@
+---
+description: Testing strategies and patterns for Flutter applications
+---
+
+# Testing Patterns
+
+## Test Structure Overview
+- **Unit Tests**: Test individual functions and classes
+- **Widget Tests**: Test UI components in isolation
+- **Integration Tests**: Test complete user flows
+- **Provider Tests**: Test state management logic
+
+## Test File Organization
+Tests are located in the [test/](mdc:test/) directory, mirroring the [lib/](mdc:lib/) structure:
+- [test/data/models/](mdc:test/data/models/) - Model unit tests
+- [test/providers/](mdc:test/providers/) - Provider tests
+- [test/presentation/](mdc:test/presentation/) - Widget tests
+- [test/integration/](mdc:test/integration/) - Integration tests
+
+## Key Testing Files
+- [test_runner.dart](mdc:test_runner.dart) - Main test runner configuration
+- [TESTING_GUIDE.md](mdc:TESTING_GUIDE.md) - Testing documentation and guidelines
+
+## Testing Best Practices
+
+### Unit Tests
+- Test pure functions and business logic
+- Mock external dependencies
+- Use descriptive test names
+- Cover both success and error cases
+- Test edge cases and boundary conditions
+
+### Widget Tests
+- Test widget rendering and interactions
+- Use `WidgetTester` for interaction testing
+- Verify UI state changes
+- Test form validation
+- Mock providers and services
+
+### Provider Tests
+- Test state management logic
+- Verify state updates
+- Test async operations
+- Mock repository dependencies
+- Test error handling in providers
+
+### Integration Tests
+- Test complete user flows
+- Verify data persistence
+- Test navigation between screens
+- Validate end-to-end functionality
+
+## Mocking Strategy
+- Use Mockito for creating mocks
+- Mock external APIs and services
+- Create fake implementations for testing
+- Avoid testing implementation details
+
+## Test Coverage Goals
+- Aim for 80%+ code coverage
+- Focus on critical business logic
+- Test error scenarios thoroughly
+- Include performance testing for critical paths
+
+## Running Tests
+```bash
+# Run all tests
+flutter test
+
+# Run specific test file
+flutter test test/path/to/test_file.dart
+
+# Run with coverage
+flutter test --coverage
+
+# Run integration tests
+flutter test integration_test/
+```
+
+## CI/CD Integration
+- Run tests on every commit
+- Generate coverage reports
+- Block merges if tests fail
+- Automated testing on multiple platforms

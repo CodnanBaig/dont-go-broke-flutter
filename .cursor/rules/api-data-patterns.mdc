@@ -1,0 +1,79 @@
+---
+description: API integration and data management patterns
+---
+
+# API and Data Patterns
+
+## Repository Pattern
+All data access goes through repositories in [lib/data/repositories/](mdc:lib/data/repositories/):
+- Abstract data operations from business logic
+- Provide consistent API for data access
+- Handle caching and offline functionality
+- Manage data synchronization
+
+## Service Layer
+External service integrations in [lib/services/](mdc:lib/services/):
+- **Auth Service**: [lib/services/auth_service.dart](mdc:lib/services/auth_service.dart)
+- **SMS Service**: [lib/services/sms_service.dart](mdc:lib/services/sms_service.dart)
+
+## Data Models
+Located in [lib/data/models/](mdc:lib/data/models/):
+- Use immutable data classes
+- Implement proper serialization/deserialization
+- Include validation logic
+- Follow consistent naming conventions
+
+## API Integration Best Practices
+
+### HTTP Requests
+- Use consistent HTTP client (Dio/http package)
+- Implement proper error handling
+- Add request/response logging
+- Handle network timeouts
+- Support request cancellation
+
+### Authentication
+- Include auth tokens in requests
+- Handle token refresh automatically
+- Implement retry logic for failed requests
+- Cache responses when appropriate
+
+### Data Synchronization
+- Implement offline-first approach
+- Handle conflict resolution
+- Provide sync status indicators
+- Queue operations for offline scenarios
+
+## Database Operations
+Located in [lib/data/database/](mdc:lib/data/database/):
+- Use SQLite for local storage
+- Implement migrations for schema changes
+- Optimize queries for performance
+- Handle database corruption gracefully
+
+## Caching Strategy
+- Cache frequently accessed data
+- Implement cache invalidation
+- Handle cache size limits
+- Provide manual cache clearing options
+
+## Error Handling
+- Network connectivity issues
+- API rate limiting
+- Server errors and maintenance
+- Data validation errors
+- Authentication failures
+
+## Performance Optimization
+- Implement pagination for large datasets
+- Use background sync for non-critical data
+- Optimize database queries
+- Compress data where possible
+- Lazy load expensive operations
+
+## Security Considerations
+- Encrypt sensitive data at rest
+- Use HTTPS for all API calls
+- Validate all input data
+- Implement proper authentication flows
+- Handle sensitive data carefully

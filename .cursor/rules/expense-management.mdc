@@ -1,0 +1,59 @@
+---
+description: Expense tracking and financial data management patterns
+---
+
+# Expense Management Patterns
+
+## Core Features
+- Add/Edit/Delete expenses
+- Categorize expenses
+- Track expenses over time
+- Budget monitoring
+- Financial insights and analytics
+
+## Key Components
+
+### Data Models
+- **Expense Model**: Core expense data structure
+- **Category Model**: Expense categorization
+- **Budget Model**: Budget tracking and limits
+
+### Screens
+- **Add Expense**: [lib/presentation/add_expense/](mdc:lib/presentation/add_expense/)
+- **Expense History**: [lib/presentation/expense_history/](mdc:lib/presentation/expense_history/)
+- **Dashboard**: [lib/presentation/dashboard/](mdc:lib/presentation/dashboard/)
+- **Budget Management**: [lib/presentation/budget/](mdc:lib/presentation/budget/)
+- **Financial Insights**: [lib/presentation/financial_insights/](mdc:lib/presentation/financial_insights/)
+
+### Providers
+- **Expenses Provider**: [lib/providers/expenses_provider.dart](mdc:lib/providers/expenses_provider.dart)
+- **Budgets Provider**: [lib/providers/budgets_provider.dart](mdc:lib/providers/budgets_provider.dart)
+- **Categories Provider**: [lib/providers/categories_provider.dart](mdc:lib/providers/categories_provider.dart)
+
+## Data Flow
+1. **Input**: User enters expense data through forms
+2. **Validation**: Client-side validation of expense data
+3. **Storage**: Save to local database or sync with backend
+4. **State Update**: Update providers with new/updated data
+5. **UI Update**: Reactive UI updates across all screens
+
+## Validation Rules
+- Amount must be positive number
+- Date cannot be in the future
+- Category must be selected
+- Description should be meaningful
+- Recurring expenses need proper scheduling
+
+## Financial Calculations
+- Daily/Weekly/Monthly totals
+- Category-wise breakdowns
+- Budget vs actual spending comparisons
+- Trend analysis over time periods
+- Savings rate calculations
+
+## Performance Considerations
+- Efficient database queries for large expense lists
+- Pagination for expense history
+- Background sync for data consistency
+- Offline capability for expense entry
+- Optimized chart rendering for insights
