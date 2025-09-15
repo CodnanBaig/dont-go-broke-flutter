@@ -1,112 +1,145 @@
-# Flutter
+# Don't Go Broke (FuelWallet)
 
-A modern Flutter-based mobile application utilizing the latest mobile development technologies and tools for building responsive cross-platform applications.
+> Status: Actively in development. APIs, data models, and UI may change.
+
+A Flutter app for tracking expenses, budgets, and financial insights. Built with Provider for state management, Supabase-ready services, and responsive UI using Sizer.
 
 ## 📋 Prerequisites
 
-- Flutter SDK (^3.29.2)
-- Dart SDK
-- Android Studio / VS Code with Flutter extensions
-- Android SDK / Xcode (for iOS development)
+- Flutter SDK (Dart SDK included) — see `environment` in `pubspec.yaml`
+- Xcode (iOS) and/or Android SDK (Android)
+- VS Code/Cursor with Flutter extension
 
-## 🛠️ Installation
+## 🧱 Tech Overview
 
-1. Install dependencies:
+- **State management**: Provider (`lib/providers/`)
+- **Routing**: `lib/routes/app_routes.dart`
+- **Theming**: `lib/theme/app_theme.dart`
+- **Responsive UI**: `sizer`
+- **Auth/Backend**: Supabase client scaffolding in `lib/services/supabase_service.dart`
+- **Local data**: `lib/data/` (models, repositories, database helpers)
+
+## 🛠️ Setup & Run
+
+1) Install dependencies
 ```bash
 flutter pub get
 ```
 
-2. Run the application:
+2) Optional: configure Supabase via dart-define (overrides defaults in code)
+```bash
+# Example: supply at run time
+flutter run \
+  --dart-define=SUPABASE_URL=https://your-project-id.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=your-anon-key
+
+# For builds
+flutter build ios \
+  --dart-define=SUPABASE_URL=https://your-project-id.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=your-anon-key
+```
+
+3) Run the app
 ```bash
 flutter run
 ```
 
+Refer to `SUPABASE_SETUP.md` for end‑to‑end backend setup. The repository includes an `env.json` for local configuration reference, but runtime reads use `--dart-define` via `String.fromEnvironment` in `SupabaseService`.
+
 ## 📁 Project Structure
 
 ```
-flutter_app/
-├── android/            # Android-specific configuration
-├── ios/                # iOS-specific configuration
-├── lib/
-│   ├── core/           # Core utilities and services
-│   │   └── utils/      # Utility classes
-│   ├── presentation/   # UI screens and widgets
-│   │   └── splash_screen/ # Splash screen implementation
-│   ├── routes/         # Application routing
-│   ├── theme/          # Theme configuration
-│   ├── widgets/        # Reusable UI components
-│   └── main.dart       # Application entry point
-├── assets/             # Static assets (images, fonts, etc.)
-├── pubspec.yaml        # Project dependencies and configuration
-└── README.md           # Project documentation
+lib/
+├── core/
+│   └── app_export.dart
+├── data/
+│   ├── database/
+│   ├── models/
+│   └── repositories/
+├── presentation/
+│   ├── add_expense/
+│   ├── auth/
+│   ├── budget/
+│   ├── dashboard/
+│   ├── expense_history/
+│   ├── financial_insights/
+│   ├── onboarding_flow/
+│   └── widgets/
+├── providers/
+├── routes/
+├── services/
+├── theme/
+└── main.dart
 ```
 
-## 🧩 Adding Routes
+Assets are served from `assets/` and `assets/images/` as configured in `pubspec.yaml`.
 
-To add new routes to the application, update the `lib/routes/app_routes.dart` file:
+## 🚏 Routes
 
+Update and discover routes in `lib/routes/app_routes.dart`. Example initial routes include `splash`, `login`, `register`, `dashboard`, `expenseHistory`, `addExpense`, `financialInsights`, `smsDemo`, `budgetList`, and `budgetCreation`.
+
+## 🎨 Theming & Responsive UI
+
+- Centralized light/dark themes in `lib/theme/app_theme.dart`
+- Use Sizer for screen‑relative sizing (e.g., `50.w`, `20.h`)
+
+## 🔐 Environment & Secrets
+
+- Place environment‑specific values in your local environment; do not commit secrets
+- For runtime, pass values with `--dart-define` as shown above
+- See `env.json` for structure and `SUPABASE_SETUP.md` for guidance
+
+## 🧪 Testing
+
+See `TESTING_GUIDE.md` for structure, tools, and commands. Quick start:
+```bash
+flutter test
+flutter test --coverage
+```
+
+## 🖼️ Screenshots
+
+Yes — you can attach screenshots in this repo and display them here.
+
+Recommended placement:
+- Add images to `assets/images/screenshots/`
+- Filenames like `dashboard.png`, `add_expense_ios.jpg`, etc.
+
+Embed in this README using relative paths:
+```markdown
+![Dashboard](assets/images/screenshots/dashboard.png)
+![Add Expense](assets/images/screenshots/add_expense.png)
+```
+
+Use inside the app with:
 ```dart
-import 'package:flutter/material.dart';
-import 'package:package_name/presentation/home_screen/home_screen.dart';
-
-class AppRoutes {
-  static const String initial = '/';
-  static const String home = '/home';
-
-  static Map<String, WidgetBuilder> routes = {
-    initial: (context) => const SplashScreen(),
-    home: (context) => const HomeScreen(),
-    // Add more routes as needed
-  }
-}
+Image.asset('assets/images/screenshots/dashboard.png')
 ```
 
-## 🎨 Theming
+Note: `pubspec.yaml` already includes `assets/images/`, so any files under `assets/images/` (including subfolders like `screenshots/`) will be available without further changes.
 
-This project includes a comprehensive theming system with both light and dark themes:
+## 🧰 Development Workflow
 
-```dart
-// Access the current theme
-ThemeData theme = Theme.of(context);
+- Format: `flutter format lib/`
+- Analyze: `flutter analyze`
+- Run tests: `flutter test`
+- Build: `flutter build ios | flutter build android | flutter build web`
+- Clean: `flutter clean && flutter pub get`
 
-// Use theme colors
-Color primaryColor = theme.colorScheme.primary;
-```
+Follow the project conventions in `.cursor/rules/` and the architecture in `lib/`.
 
-The theme configuration includes:
-- Color schemes for light and dark modes
-- Typography styles
-- Button themes
-- Input decoration themes
-- Card and dialog themes
-
-## 📱 Responsive Design
-
-The app is built with responsive design using the Sizer package:
-
-```dart
-// Example of responsive sizing
-Container(
-  width: 50.w, // 50% of screen width
-  height: 20.h, // 20% of screen height
-  child: Text('Responsive Container'),
-)
-```
 ## 📦 Deployment
 
-Build the application for production:
-
 ```bash
-# For Android
+# Android
 flutter build apk --release
 
-# For iOS
+# iOS
 flutter build ios --release
 ```
 
 ## 🙏 Acknowledgments
-- Built with [Rocket.new](https://rocket.new)
-- Powered by [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
-- Styled with Material Design
 
-Built with ❤️ on Rocket.new
+- Powered by Flutter & Dart
+- State management by Provider
+- Supabase client via `supabase_flutter`
